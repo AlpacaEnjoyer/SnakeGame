@@ -5,4 +5,18 @@ body {
 
 canvas {
     border: 2px solid black;
+    width: 90vw;
+    max-width: 400px;
+    height: auto;
+}
+
+#controls {
+    margin-top: 10px;
+}
+
+#controls button {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    margin: 3px;
 }

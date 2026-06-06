@@ -72,36 +72,48 @@ function draw() {
     }
 }
 
+function changeDirection(newDx, newDy) {
+    if (newDx !== 0 && dx === 0) {
+        dx = newDx;
+        dy = newDy;
+    }
+
+    if (newDy !== 0 && dy === 0) {
+        dx = newDx;
+        dy = newDy;
+    }
+}
+
 document.addEventListener("keydown", (event) => {
     switch (event.key) {
         case "ArrowUp":
-            if (dy === 0) {
-                dx = 0;
-                dy = -1;
-            }
+            changeDirection(0, -1);
             break;
 
         case "ArrowDown":
-            if (dy === 0) {
-                dx = 0;
-                dy = 1;
-            }
+            changeDirection(0, 1);
             break;
 
         case "ArrowLeft":
-            if (dx === 0) {
-                dx = -1;
-                dy = 0;
-            }
+            changeDirection(-1, 0);
             break;
 
         case "ArrowRight":
-            if (dx === 0) {
-                dx = 1;
-                dy = 0;
-            }
+            changeDirection(1, 0);
             break;
     }
 });
+
+document.getElementById("up")
+    .addEventListener("click", () => changeDirection(0, -1));
+
+document.getElementById("down")
+    .addEventListener("click", () => changeDirection(0, 1));
+
+document.getElementById("left")
+    .addEventListener("click", () => changeDirection(-1, 0));
+
+document.getElementById("right")
+    .addEventListener("click", () => changeDirection(1, 0));
 
 setInterval(gameLoop, 100);
